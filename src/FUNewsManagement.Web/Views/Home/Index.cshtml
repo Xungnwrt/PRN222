@@ -1,8 +1,44 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="text-center my-4">
+    <h1 class="display-5">FUNewsManagement</h1>
+    <p class="lead">University Newsroom &amp; Approval Workflow — PRN222</p>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <p>Xin chào, <strong>@User.Identity?.Name</strong> (@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value)</p>
+    }
+    else
+    {
+        <p>
+            <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Login">Đăng nhập để quản trị</a>
+        </p>
+    }
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <h5>TV1 — Auth &amp; Admin</h5>
+        <ul>
+            <li>Cookie Authentication</li>
+            <li>CRUD SystemAccount</li>
+            <li>Report theo khoảng ngày</li>
+        </ul>
+    </div>
+    <div class="col-md-4">
+        <h5>TV2 — News Workflow</h5>
+        <ul>
+            <li>Category / Tag / News CRUD</li>
+            <li>Approve / Reject / Publish</li>
+        </ul>
+    </div>
+    <div class="col-md-4">
+        <h5>TV3 — UI &amp; Dashboard</h5>
+        <ul>
+            <li>Trang public</li>
+            <li>Dashboard / SignalR</li>
+        </ul>
+    </div>
 </div>

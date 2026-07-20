@@ -1,18 +1,38 @@
+using FUNewsManagement.BusinessLogic.Interfaces;
+using FUNewsManagement.BusinessLogic.Services;
 using FUNewsManagement.DataAccess.Context;
 using FUNewsManagement.DataAccess.Repositories;
+using FUNewsManagement.Models.Options;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 
+builder.Services.Configure<AdminAccountOptions>(
+    builder.Configuration.GetSection(AdminAccountOptions.SectionName));
+
 builder.Services.AddDbContext<FunewsDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+builder.Services.AddScoped<ISystemAccountRepository, SystemAccountRepository>();
+builder.Services.AddScoped<INewsArticleRepository, NewsArticleRepository>();
+builder.Services.AddScoped<IAccountService, AccountService>();
+builder.Services.AddScoped<IReportService, ReportService>();
 
-// TODO: đăng ký Cookie Authentication (TV1)
-// TODO: đăng ký các Service nghiệp vụ (TV1/TV2/TV3)
+builder.Services
+    .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Account/Login";
+        options.AccessDeniedPath = "/Home/AccessDenied";
+        options.ExpireTimeSpan = TimeSpan.FromHours(8);
+        options.SlidingExpiration = true;
+    });
+
+builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
@@ -26,7 +46,7 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
 
-// app.UseAuthentication(); // bật khi TV1 hoàn thành Auth
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(

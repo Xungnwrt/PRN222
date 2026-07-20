@@ -1,4 +1,4 @@
-# FUNewsManagement — PRN222 Group Project
+﻿# FUNewsManagement — PRN222 Group Project
 
 Hệ thống quản lý tin tức & quy trình duyệt bài (University Newsroom).
 
@@ -101,3 +101,10 @@ SQL Server (FUNewsManagement)
 ```
 
 **Quy tắc:** Controller không truy cập DbContext trực tiếp.
+
+## Trạng thái module
+
+- **TV1 (Auth/Admin): HOÀN THÀNH** — Login/Logout cookie, CRUD Account, Profile, Report theo khoảng ngày.
+- TV2 (News Workflow): chưa làm
+- TV3 (UI/Dashboard/SignalR): chưa làm
+

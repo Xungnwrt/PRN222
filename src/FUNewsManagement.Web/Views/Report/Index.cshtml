@@ -1,0 +1,80 @@
+@model FUNewsManagement.Web.ViewModels.ReportViewModel
+@using FUNewsManagement.Models.Enums
+@{
+    ViewData["Title"] = "Báo cáo thống kê";
+}
+
+<h2>Báo cáo tin theo khoảng thời gian</h2>
+<p class="text-muted">Admin — thống kê bài viết theo CreatedDate, sắp xếp giảm dần.</p>
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">Tổng quan theo WorkflowStatus</div>
+            <div class="card-body">
+                <div class="row text-center">
+                    @foreach (WorkflowStatus status in Enum.GetValues(typeof(WorkflowStatus)))
+                    {
+                        var count = Model.WorkflowSummary.GetValueOrDefault((byte)status, 0);
+                        <div class="col">
+                            <div class="fw-bold">@status</div>
+                            <div class="fs-4">@count</div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form asp-action="Index" method="post" class="row g-3 mb-4">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="col-md-3">
+        <label asp-for="StartDate" class="form-label"></label>
+        <input asp-for="StartDate" class="form-control" />
+        <span asp-validation-for="StartDate" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="EndDate" class="form-label"></label>
+        <input asp-for="EndDate" class="form-control" />
+        <span asp-validation-for="EndDate" class="text-danger"></span>
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary">Xem báo cáo</button>
+    </div>
+</form>
+
+@if (Model.HasSearched)
+{
+    <h4>Kết quả: @Model.Articles.Count bài</h4>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Author</th>
+                <th>CreatedDate</th>
+                <th>Workflow</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Articles)
+        {
+            <tr>
+                <td>@item.NewsArticleID</td>
+                <td>@(item.NewsTitle ?? item.Headline)</td>
+                <td>@(item.Category?.CategoryName ?? "-")</td>
+                <td>@(item.CreatedBy?.AccountName ?? "-")</td>
+                <td>@(item.CreatedDate?.ToString("yyyy-MM-dd HH:mm") ?? "-")</td>
+                <td>@(((WorkflowStatus)item.WorkflowStatus).ToString())</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

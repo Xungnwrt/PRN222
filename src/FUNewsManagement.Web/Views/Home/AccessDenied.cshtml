@@ -1,0 +1,10 @@
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="alert alert-warning mt-4">
+    <h3>Không có quyền truy cập</h3>
+    <p>Bạn không được phép xem trang này. Hãy đăng nhập bằng tài khoản phù hợp.</p>
+    <a class="btn btn-primary" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+    <a class="btn btn-secondary" asp-controller="Home" asp-action="Index">Về trang chủ</a>
+</div>

@@ -1,0 +1,52 @@
+@model FUNewsManagement.Web.ViewModels.AccountFormViewModel
+@{
+    ViewData["Title"] = Model.IsEdit ? "Sửa tài khoản" : "Tạo tài khoản";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="@(Model.IsEdit ? "Edit" : "Create")" method="post" class="col-md-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="AccountID" />
+    <input type="hidden" asp-for="IsEdit" />
+
+    <div class="mb-3">
+        <label asp-for="AccountName" class="form-label"></label>
+        <input asp-for="AccountName" class="form-control" />
+        <span asp-validation-for="AccountName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="AccountEmail" class="form-label"></label>
+        <input asp-for="AccountEmail" class="form-control" />
+        <span asp-validation-for="AccountEmail" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="AccountRole" class="form-label"></label>
+        <select asp-for="AccountRole" class="form-select">
+            <option value="1">Staff</option>
+            <option value="2">Lecturer</option>
+            <option value="3">Editor</option>
+        </select>
+        <span asp-validation-for="AccountRole" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="AccountPassword" class="form-label"></label>
+        <input asp-for="AccountPassword" class="form-control" />
+        @if (Model.IsEdit)
+        {
+            <div class="form-text">Để trống nếu không đổi mật khẩu.</div>
+        }
+        <span asp-validation-for="AccountPassword" class="text-danger"></span>
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="IsActive" class="form-check-input" />
+        <label asp-for="IsActive" class="form-check-label"></label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Lưu</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
