@@ -19,4 +19,22 @@ html {
 
 body {
   margin-bottom: 60px;
+  background: #f7f8fb;
+}
+
+.card {
+  border: 0;
+}
+
+.navbar-brand {
+  letter-spacing: 0.2px;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 40px;
+  background: #fff;
 }

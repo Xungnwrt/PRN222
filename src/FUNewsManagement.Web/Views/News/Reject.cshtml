@@ -1,0 +1,24 @@
+@model FUNewsManagement.Web.ViewModels.RejectViewModel
+@{
+    ViewData["Title"] = "Từ chối bài viết";
+}
+
+<h2>Từ chối bài viết</h2>
+<p>Bài: <strong>@Model.Headline</strong></p>
+
+<form asp-action="Reject" method="post" class="col-md-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="NewsArticleID" />
+    <input type="hidden" asp-for="Headline" />
+    <div class="mb-3">
+        <label asp-for="Reason" class="form-label"></label>
+        <textarea asp-for="Reason" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Reason" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-danger">Xác nhận từ chối</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

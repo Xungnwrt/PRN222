@@ -2,43 +2,53 @@
     ViewData["Title"] = "Home";
 }
 
-<div class="text-center my-4">
-    <h1 class="display-5">FUNewsManagement</h1>
-    <p class="lead">University Newsroom &amp; Approval Workflow — PRN222</p>
-
-    @if (User.Identity?.IsAuthenticated == true)
-    {
-        <p>Xin chào, <strong>@User.Identity?.Name</strong> (@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value)</p>
-    }
-    else
-    {
-        <p>
-            <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Login">Đăng nhập để quản trị</a>
-        </p>
-    }
+<div class="p-4 mb-4 rounded-3" style="background: linear-gradient(135deg, #0f172a, #1d4ed8); color: #fff;">
+    <div class="container py-4">
+        <h1 class="display-5 fw-bold">FUNewsManagement</h1>
+        <p class="col-md-8 fs-5 opacity-75">University Newsroom &amp; Approval Workflow — PRN222 Group Project</p>
+        <a class="btn btn-light btn-lg me-2" asp-controller="PublicNews" asp-action="Index">Xem tin công khai</a>
+        @if (User.Identity?.IsAuthenticated != true)
+        {
+            <a class="btn btn-outline-light btn-lg" asp-controller="Account" asp-action="Login">Đăng nhập quản trị</a>
+        }
+    </div>
 </div>
 
-<div class="row">
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <p>Xin chào, <strong>@User.Identity?.Name</strong>
+        (@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value)</p>
+}
+
+<div class="row g-3">
     <div class="col-md-4">
-        <h5>TV1 — Auth &amp; Admin</h5>
-        <ul>
-            <li>Cookie Authentication</li>
-            <li>CRUD SystemAccount</li>
-            <li>Report theo khoảng ngày</li>
-        </ul>
+        <div class="border rounded p-3 h-100">
+            <h5>TV1 — Auth &amp; Admin</h5>
+            <ul class="mb-0">
+                <li>Cookie Authentication</li>
+                <li>CRUD SystemAccount</li>
+                <li>Report theo khoảng ngày</li>
+            </ul>
+        </div>
     </div>
     <div class="col-md-4">
-        <h5>TV2 — News Workflow</h5>
-        <ul>
-            <li>Category / Tag / News CRUD</li>
-            <li>Approve / Reject / Publish</li>
-        </ul>
+        <div class="border rounded p-3 h-100">
+            <h5>TV2 — News Workflow</h5>
+            <ul class="mb-0">
+                <li>Category / Tag / News CRUD</li>
+                <li>Draft → Pending → Approved/Rejected → Published</li>
+                <li>ArticleApproval history</li>
+            </ul>
+        </div>
     </div>
     <div class="col-md-4">
-        <h5>TV3 — UI &amp; Dashboard</h5>
-        <ul>
-            <li>Trang public</li>
-            <li>Dashboard / SignalR</li>
-        </ul>
+        <div class="border rounded p-3 h-100">
+            <h5>TV3 — UI &amp; Realtime</h5>
+            <ul class="mb-0">
+                <li>Public News + paging</li>
+                <li>Dashboard Chart.js</li>
+                <li>SignalR refresh list</li>
+            </ul>
+        </div>
     </div>
 </div>

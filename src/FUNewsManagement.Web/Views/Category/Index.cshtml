@@ -1,0 +1,46 @@
+@model IEnumerable<FUNewsManagement.Models.Entities.Category>
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h2>Categories</h2>
+    <a class="btn btn-success" asp-action="Create">+ Create</a>
+</div>
+
+@if (TempData["Success"] != null) { <div class="alert alert-success">@TempData["Success"]</div> }
+@if (TempData["Error"] != null) { <div class="alert alert-danger">@TempData["Error"]</div> }
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input name="search" value="@ViewBag.Search" class="form-control" placeholder="Search..." />
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-outline-primary">Search</button>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr><th>ID</th><th>Name</th><th>Parent</th><th>Active</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.CategoryID</td>
+            <td>@item.CategoryName</td>
+            <td>@(item.ParentCategory?.CategoryName ?? "-")</td>
+            <td>@(item.IsActive ? "Yes" : "No")</td>
+            <td>
+                <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@item.CategoryID">Edit</a>
+                <form asp-action="Delete" asp-route-id="@item.CategoryID" method="post" class="d-inline"
+                      onsubmit="return confirm('Xác nhận xóa category?');">
+                    @Html.AntiForgeryToken()
+                    <button class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

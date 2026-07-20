@@ -1,0 +1,43 @@
+@model IEnumerable<FUNewsManagement.Models.Entities.Tag>
+@{
+    ViewData["Title"] = "Tags";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h2>Tags</h2>
+    <a class="btn btn-success" asp-action="Create">+ Create</a>
+</div>
+
+@if (TempData["Success"] != null) { <div class="alert alert-success">@TempData["Success"]</div> }
+@if (TempData["Error"] != null) { <div class="alert alert-danger">@TempData["Error"]</div> }
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input name="search" value="@ViewBag.Search" class="form-control" placeholder="Search..." />
+    </div>
+    <div class="col-auto"><button class="btn btn-outline-primary">Search</button></div>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr><th>ID</th><th>Name</th><th>Note</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.TagID</td>
+            <td>@item.TagName</td>
+            <td>@(item.Note ?? "-")</td>
+            <td>
+                <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@item.TagID">Edit</a>
+                <form asp-action="Delete" asp-route-id="@item.TagID" method="post" class="d-inline"
+                      onsubmit="return confirm('Xác nhận xóa tag?');">
+                    @Html.AntiForgeryToken()
+                    <button class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

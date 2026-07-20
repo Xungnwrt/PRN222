@@ -1,0 +1,47 @@
+@model FUNewsManagement.Models.Entities.NewsArticle
+@using FUNewsManagement.Models.Enums
+@{
+    ViewData["Title"] = "Chi tiết bài viết";
+}
+
+<h2>@Model.Headline</h2>
+<p class="text-muted">
+    #@Model.NewsArticleID |
+    @(((WorkflowStatus)Model.WorkflowStatus).ToString()) |
+    @(Model.Category?.CategoryName) |
+    @(Model.CreatedBy?.AccountName) |
+    @(Model.CreatedDate?.ToString("yyyy-MM-dd HH:mm"))
+</p>
+
+@if (!string.IsNullOrEmpty(Model.RejectionReason))
+{
+    <div class="alert alert-danger">Lý do từ chối: @Model.RejectionReason</div>
+}
+
+<h5>@Model.NewsTitle</h5>
+<p style="white-space: pre-wrap">@Model.NewsContent</p>
+<p><strong>Source:</strong> @(Model.NewsSource ?? "-")</p>
+<p>
+    <strong>Tags:</strong>
+    @string.Join(", ", Model.NewsTags.Select(t => t.Tag?.TagName).Where(n => n != null))
+</p>
+
+<h5 class="mt-4">Lịch sử duyệt</h5>
+<table class="table table-sm table-bordered">
+    <thead>
+        <tr><th>Thời gian</th><th>Action</th><th>From→To</th><th>Comment</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var a in Model.Approvals.OrderByDescending(x => x.ActionDate))
+    {
+        <tr>
+            <td>@a.ActionDate.ToString("yyyy-MM-dd HH:mm")</td>
+            <td>@(((ApprovalActionType)a.ActionType).ToString())</td>
+            <td>@(a.FromStatus.HasValue ? ((WorkflowStatus)a.FromStatus.Value).ToString() : "-") → @(a.ToStatus.HasValue ? ((WorkflowStatus)a.ToStatus.Value).ToString() : "-")</td>
+            <td>@(a.Comments ?? "-")</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Quay lại</a>

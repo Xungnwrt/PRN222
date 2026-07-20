@@ -69,33 +69,29 @@ Hoặc mở `src/FUNewsManagement_PRN222.sln` bằng Visual Studio → Set Start
 | Editor | isabella.editor@funews.local | @@abc123@@ |
 | Lecturer | michael.lecturer@funews.local | @@abc123@@ |
 
-> Auth chưa implement — TV1 sẽ làm Login. Các account trên dùng để test sau khi có Auth.
+> Đã có Auth (TV1). Dùng các tài khoản trên để test theo role.
 
 ## Phân công nhanh (chi tiết trong Docs)
 
-| TV | Module |
-|----|--------|
-| TV1 | Auth, Account CRUD, Admin Report, solution/config |
-| TV2 | Category/Tag/News + workflow duyệt, Repository/Service |
-| TV3 | UI, trang public, Dashboard, SignalR (điểm cộng) |
+| TV | Module | Trạng thái |
+|----|--------|------------|
+| TV1 | Auth, Account CRUD, Admin Report | Done |
+| TV2 | Category/Tag/News + workflow duyệt | Done |
+| TV3 | Public News, Dashboard, SignalR | Done |
 
 ## Nhánh Git gợi ý
 
 - `main` — code ổn định
-- `feature/tv1-auth`
-- `feature/tv2-news-workflow`
-- `feature/tv3-ui-dashboard`
-
-Mỗi người làm trên nhánh riêng, tạo Pull Request trước khi merge `main`.
+- `Xungnwrt` — nhánh thành viên (push feature tại đây)
 
 ## Kiến trúc
 
 ```
-Web (MVC Controllers/Views)
+Web (MVC Controllers/Views + SignalR Hub)
         ↓
 BusinessLogic (Services)
         ↓
-DataAccess (Repository / DAO + EF Core DbContext)
+DataAccess (Repository / Singleton DAO + EF Core DbContext)
         ↓
 SQL Server (FUNewsManagement)
 ```
@@ -105,6 +101,6 @@ SQL Server (FUNewsManagement)
 ## Trạng thái module
 
 - **TV1 (Auth/Admin): HOÀN THÀNH** — Login/Logout cookie, CRUD Account, Profile, Report theo khoảng ngày.
-- TV2 (News Workflow): chưa làm
-- TV3 (UI/Dashboard/SignalR): chưa làm
+- **TV2 (News Workflow): HOÀN THÀNH** — Category/Tag/News CRUD, Submit/Approve/Reject/Publish, ArticleApproval.
+- **TV3 (UI/Realtime): HOÀN THÀNH** — Public News + paging, Dashboard Chart.js, SignalR refresh list tin.
 

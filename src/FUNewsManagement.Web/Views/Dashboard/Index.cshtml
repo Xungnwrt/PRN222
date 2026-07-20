@@ -1,0 +1,87 @@
+@model FUNewsManagement.Web.ViewModels.DashboardViewModel
+@using FUNewsManagement.Models.Enums
+@{
+    ViewData["Title"] = "Dashboard";
+    var workflowLabels = Enum.GetValues(typeof(WorkflowStatus)).Cast<WorkflowStatus>()
+        .Select(s => s.ToString()).ToList();
+    var workflowData = Enum.GetValues(typeof(WorkflowStatus)).Cast<WorkflowStatus>()
+        .Select(s => Model.WorkflowSummary.GetValueOrDefault((byte)s, 0)).ToList();
+    var categoryLabels = Model.CategorySummary.Keys.ToList();
+    var categoryData = Model.CategorySummary.Values.ToList();
+}
+
+<h2 class="mb-3">Dashboard thống kê</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="p-3 border rounded bg-light">
+            <div class="text-muted">Tổng bài</div>
+            <div class="fs-2 fw-bold">@Model.TotalArticles</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="p-3 border rounded bg-light">
+            <div class="text-muted">Pending</div>
+            <div class="fs-2 fw-bold text-warning">@Model.PendingCount</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="p-3 border rounded bg-light">
+            <div class="text-muted">Published</div>
+            <div class="fs-2 fw-bold text-success">@Model.PublishedCount</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header">Theo WorkflowStatus</div>
+            <div class="card-body">
+                <canvas id="workflowChart" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header">Theo Category</div>
+            <div class="card-body">
+                <canvas id="categoryChart" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        const workflowLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(workflowLabels));
+        const workflowData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(workflowData));
+        const categoryLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(categoryLabels));
+        const categoryData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(categoryData));
+
+        new Chart(document.getElementById('workflowChart'), {
+            type: 'doughnut',
+            data: {
+                labels: workflowLabels,
+                datasets: [{
+                    data: workflowData,
+                    backgroundColor: ['#6c757d','#ffc107','#0d6efd','#dc3545','#198754']
+                }]
+            }
+        });
+
+        new Chart(document.getElementById('categoryChart'), {
+            type: 'bar',
+            data: {
+                labels: categoryLabels,
+                datasets: [{
+                    label: 'Số bài',
+                    data: categoryData,
+                    backgroundColor: '#0d6efd'
+                }]
+            },
+            options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+        });
+    </script>
+}

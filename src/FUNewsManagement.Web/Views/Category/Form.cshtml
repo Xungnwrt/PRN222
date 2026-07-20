@@ -1,0 +1,36 @@
+@model FUNewsManagement.Web.ViewModels.CategoryFormViewModel
+@{
+    ViewData["Title"] = Model.IsEdit ? "Edit Category" : "Create Category";
+}
+
+<h2>@ViewData["Title"]</h2>
+<form asp-action="@(Model.IsEdit ? "Edit" : "Create")" method="post" class="col-md-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="CategoryID" />
+    <input type="hidden" asp-for="IsEdit" />
+
+    <div class="mb-3">
+        <label asp-for="CategoryName" class="form-label"></label>
+        <input asp-for="CategoryName" class="form-control" />
+        <span asp-validation-for="CategoryName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="CategoryDescription" class="form-label"></label>
+        <textarea asp-for="CategoryDescription" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="CategoryDescription" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ParentCategoryID" class="form-label">Parent</label>
+        <select asp-for="ParentCategoryID" class="form-select" asp-items="Model.Parents">
+            <option value="">-- None --</option>
+        </select>
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="IsActive" class="form-check-input" />
+        <label asp-for="IsActive" class="form-check-label"></label>
+    </div>
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
